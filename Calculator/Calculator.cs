@@ -2,6 +2,7 @@
 
 public class Calculate
 {
+    public int PropertyInt { get; set; } = 0;
     public int Add(int a, int b)
     {
         return a + b;
