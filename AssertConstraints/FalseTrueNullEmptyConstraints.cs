@@ -35,6 +35,18 @@
             //Consider using Is.Default for value types instead of Is.Null.
             Assert.That(0, Is.Default);
         }
-
+        
+        //Empty Constraint
+        [Test]
+        public void IfEmptyTest()
+        {
+            Assert.That("", Is.Empty);
+            Assert.That(new int[]{}, Is.Empty); //Array
+            Assert.That(new List<int>(), Is.Empty);//Collection
+            Assert.That("Not Empty!", Is.Not.Empty);
+            
+            //You can actually combine Empty and Null
+            Assert.That("Not Empty!", Is.Not.Empty.Or.Null);
+        }
     }
 }
