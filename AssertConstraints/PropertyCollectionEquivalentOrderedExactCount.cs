@@ -19,7 +19,7 @@ namespace AssertConstraints
 
         [Test]
         //Property Constraint
-        //tests if an object has a property with the name givne as argument and if the value of that is equal to the specified value
+        //tests if an object has a property with the name given as argument and if the value of that is equal to the specified value
         public void PropertyCheck()
         {
             //If no constraint follows Has.Property(), it becomes a PropertyExistsConstraint.
