@@ -7,10 +7,11 @@ namespace AssertConstraints
 {
     public class PropertyCollectionEquivalentOrderedExactCount
     {
+        Calculate cal;
         [OneTimeSetUp]
         public void SetUp()
         {
-            Calculator cal = new Calculator();
+            cal = new Calculate();
         }
         [OneTimeTearDown]
         public void TearDown()
@@ -52,7 +53,26 @@ namespace AssertConstraints
             //It checks the properties of the object properties in the collection regardless of the order too
             var ppl1 = new Person[2] { new Person { Name = "John", Age = 30 }, new Person { Name = "Jane", Age = 25 } };
             var ppl2 = new Person[2] { new Person { Name = "Jane", Age = 25 }, new Person { Name = "John", Age = 30} };
-            Assert.That(ppl1, Is.EquivalentTo(ppl2));
+            Assert.That(ppl1, Is.EquivalentTo(ppl2).UsingPropertiesComparer());
+        }
+
+
+        //CollectionOrdered Constraint
+        //Checks if an IEnumerable is ordered.
+        [Test]
+        public void CollectionOrdered()
+        {
+            int[] arr1 = { 1, 2, 3 };
+            int[] arr2 = { 3, 2, 1 };
+            string[] alphabetical = { "apple", "banana", "cherry" };
+            Assert.That(arr1, Is.Ordered);//default check is ascending order
+            Assert.That(arr1, Is.Ordered.Ascending);
+            Assert.That(arr2, Is.Ordered.Descending);
+            Assert.That(alphabetical, Is.Ordered); //default check for strings is alphabetical order.
+
+            //Property-based ordering
+            var ppl = new Person[3] {new Person { Name = "ad", Age = 35} ,new Person { Name = "Jaded", Age = 25 }, new Person { Name = "Jane", Age = 30 } };
+            Assert.That(ppl, Is.Ordered.By("Name").Then.By("Age"));
         }
     }
 }
