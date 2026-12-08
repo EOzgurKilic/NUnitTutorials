@@ -74,6 +74,28 @@ namespace AssertConstraints
             var ppl = new Person[3] {new Person { Name = "ad", Age = 35} ,new Person { Name = "Jaded", Age = 25 }, new Person { Name = "Jane", Age = 30 } };
             Assert.That(ppl, Is.Ordered.By("Name").Then.By("Age"));
         }
+
+
+        //ExactCount Constraint
+        //Checks if an IEnumerable contains exactly the specified number of elements that meet a given constraint.
+        [Test]
+        public void ExactCountTest()
+        {
+            int[] arr1 = { 1, 2, 3, 4, 5 };
+            Assert.That(arr1, Has.Exactly(2).GreaterThan(3));
+            Assert.That(arr1, Has.Exactly(3).LessThan(4));
+            Assert.That(arr1, Has.Exactly(5).Items);
+        }
+
+
+        //AllItems Constraint
+        //Applies a constraint to all elements in an IEnumerable, succeding only if all elements satisfy the constraint.
+        [Test]
+        public void AllItemsTest()
+        {
+            int[] arr1 = { 1, 2, 3, 4, 5 };
+            Assert.That(arr1, Has.All.GreaterThanOrEqualTo(0));
+        }
     }
 }
 public class Person
